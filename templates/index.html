@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An independent Avengers: Doomsday-inspired command center and DevOps portfolio project.">
+  <meta name="theme-color" content="#07100e">
+  <title>Doomsday | Multiverse Command Center</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="#home" aria-label="Doomsday home">
+      <span class="sigil" aria-hidden="true"><i></i><b></b></span>
+      <span class="brand-text">DOOMSDAY<span>COMMAND CENTER</span></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a class="active" href="#home">Overview</a>
+      <a href="#briefing">Mission brief</a>
+      <a href="#operations">System status</a>
+    </nav>
+    <a class="connection" href="#operations"><span class="dot" id="header-dot"></span><span id="header-status">CONNECTING</span></a>
+  </header>
+  <main id="home">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-art" role="img" aria-label="Original concept art of an emerald cosmic eclipse and a dark orbital citadel above a shattered city"></div>
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <p class="eyebrow"><span class="mini-line"></span> AVENGERS: DOOMSDAY — UNOFFICIAL FAN PROJECT</p>
+        <h1 id="hero-title">DOOMSDAY<span>THE MULTIVERSE AT RISK.</span></h1>
+        <p class="hero-description">Reality is fracturing. Explore a fictional multiverse command center inspired by Avengers: Doomsday — engineered as a real-world DevOps laboratory.</p>
+        <div class="actions">
+          <a class="primary" href="#operations">Enter command center <span aria-hidden="true">↗</span></a>
+          <a class="secondary" href="#briefing">View mission brief <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="hero-footer">
+        <span><span class="small-cross" aria-hidden="true">+</span> MULTIVERSE OBSERVATION</span>
+        <span>FICTIONAL SCENARIO <span class="small-cross" aria-hidden="true">+</span></span>
+      </div>
+    </section>
+    <section id="operations" class="section operations">
+      <div class="section-heading">
+        <div><p class="eyebrow"><span class="mini-line"></span> LIVE APPLICATION TELEMETRY</p><h2>System health</h2></div>
+        <button id="refresh" class="outline" type="button">Refresh status <span aria-hidden="true">↻</span></button>
+      </div>
+      <div class="metrics" aria-live="polite">
+        <article class="metric"><p>Command API</p><strong id="health-value" class="metric-value">Checking…</strong><small id="health-detail">Waiting for /api/status</small></article>
+        <article class="metric"><p>Request latency</p><strong id="latency-value" class="metric-value">—</strong><small>Browser round trip</small></article>
+        <article class="metric"><p>Worker uptime</p><strong id="uptime-value" class="metric-value">—</strong><small>Current application worker</small></article>
+        <article class="metric"><p>Release version</p><strong id="version-value" class="metric-value">—</strong><small>Application build</small></article>
+      </div>
+      <p class="status-note" id="status-note">Live values are fetched from this application. Infrastructure monitoring will be added in a later phase.</p>
+    </section>
+    <section id="briefing" class="section briefing">
+      <div class="section-heading">
+        <div><p class="eyebrow"><span class="mini-line"></span> FICTIONAL MISSION DATA</p><h2>Multiverse briefings</h2></div>
+        <p class="section-note">Original, non-canon scenarios. No movie spoilers.</p>
+      </div>
+      <div class="briefing-grid">
+        <article class="briefing-card"><div class="motif rift" aria-hidden="true"><div></div></div><div class="card-content"><p class="label">RIFT WATCH</p><h3>Multiverse convergence</h3><p>Track fictional anomalies as parallel worlds collide.</p><button class="text-button" type="button" data-brief="rift">Read briefing <span aria-hidden="true">↗</span></button></div></article>
+        <article class="briefing-card"><div class="motif signal" aria-hidden="true"><div></div></div><div class="card-content"><p class="label">SIGNAL RELAY</p><h3>Avengers assembly</h3><p>Coordinate the Avengers' response across fractured realities.</p><button class="text-button" type="button" data-brief="signal">Read briefing <span aria-hidden="true">↗</span></button></div></article>
+        <article class="briefing-card"><div class="motif archive" aria-hidden="true"><div></div></div><div class="card-content"><p class="label">ARCHIVE</p><h3>Doom's dominion</h3><p>Review an imagined Doctor Doom threat assessment.</p><button class="text-button" type="button" data-brief="archive">Read briefing <span aria-hidden="true">↗</span></button></div></article>
+      </div>
+    </section>
+  </main>
+  <footer><span>DOOMSDAY / COMMAND CENTER</span><p>Independent fan-inspired DevOps project. Not affiliated with Marvel Studios or Disney. Fictional mission content and original concept art.</p></footer>
+  <dialog id="brief-dialog" aria-labelledby="dialog-title"><form method="dialog"><button class="outline close" aria-label="Close briefing">Close ×</button></form><p class="eyebrow" id="dialog-label"></p><h2 id="dialog-title"></h2><p id="dialog-description"></p><p class="dialog-note">Fictional scenario · not official movie story information.</p></dialog>
+</body>
+</html>
