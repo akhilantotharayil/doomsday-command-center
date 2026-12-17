@@ -1,0 +1,87 @@
+name: Doomsday CI Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  IMAGE_NAME: ghcr.io/akhilantotharayil/doomsday-command-center
+
+jobs:
+  test:
+    name: Application Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run automated tests
+        run: python -m unittest discover -s tests -v
+
+  build:
+    name: Build and Publish Docker Image
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: |
+          docker build -t "$IMAGE_NAME:$GITHUB_SHA" .
+
+      - name: Test container
+        run: |
+          docker run -d --name doomsday-test \
+            -p 127.0.0.1:8000:8000 \
+            "$IMAGE_NAME:$GITHUB_SHA"
+
+          curl --fail --retry 10 --retry-connrefused \
+            --retry-delay 2 \
+            http://127.0.0.1:8000/health
+
+          test "$(docker exec doomsday-test whoami)" = "appuser"
+
+      - name: Login to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish Docker image
+        run: |
+          docker push "$IMAGE_NAME:$GITHUB_SHA"
+
+          docker tag "$IMAGE_NAME:$GITHUB_SHA" "$IMAGE_NAME:main"
+          docker push "$IMAGE_NAME:main"
+
+      - name: Container logs
+        if: always()
+        run: docker logs doomsday-test || true
+
+      - name: Cleanup
+        if: always()
+        run: docker rm -f doomsday-test || true
