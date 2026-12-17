@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 env:
-  IMAGE_NAME: docker.io/${{ vars.DOCKERHUB_USERNAME }}/doomsday-command-center
+  IMAGE_NAME: docker.io/akhilanto/doomsday-command-center
 
 jobs:
   test:
@@ -79,7 +79,7 @@ jobs:
         uses: docker/login-action@v3
         with:
           registry: docker.io
-          username: ${{ vars.DOCKERHUB_USERNAME }}
+          username: akhilanto
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Publish Docker image
