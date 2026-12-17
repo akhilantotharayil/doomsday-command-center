@@ -1,7 +1,6 @@
 services:
   app:
-    build: .
-    image: doomsday-command-center:0.1.0
+    image: ${DOOMSDAY_IMAGE}
     restart: unless-stopped
     expose:
       - "8000"
