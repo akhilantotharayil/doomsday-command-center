@@ -58,8 +58,20 @@ jobs:
             -p 127.0.0.1:8000:8000 \
             "$IMAGE_NAME:$GITHUB_SHA"
 
-          curl --fail --retry 10 --retry-connrefused \
-            --retry-delay 2 \
+          for i in {1..30}; do
+            STATUS=$(docker inspect --format='{{.State.Health.Status}}' doomsday-test)
+            echo "Container health: $STATUS"
+
+            if [ "$STATUS" = "healthy" ]; then
+              break
+            fi
+
+            sleep 2
+          done
+
+          test "$STATUS" = "healthy"
+
+          curl --fail --max-time 5 --retry 3 --retry-all-errors \
             http://127.0.0.1:8000/health
 
           test "$(docker exec doomsday-test whoami)" = "appuser"
