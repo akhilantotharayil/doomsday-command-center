@@ -92,7 +92,7 @@ jobs:
           test "$(docker exec doomsday-test whoami)" = "appuser"
 
       - name: Trivy Vulnerability Scan
-        uses: aquasecurity/trivy-action@0.31.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ${{ env.IMAGE_NAME }}:${{ github.sha }}
           format: table
